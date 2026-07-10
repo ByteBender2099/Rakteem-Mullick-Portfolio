@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAKTEEM — Anime Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0A0E1A;
+    --navy: #1A1F3A;
+    --navy2: #141830;
+    --purple: #6C3FE8;
+    --cyan: #00D4FF;
+    --lilac: #C084FC;
+    --white: #F0F4FF;
+    --muted: rgba(192,212,255,0.55);
+    --card-bg: rgba(26,31,58,0.7);
+    --border: rgba(108,63,232,0.3);
+    --border-cyan: rgba(0,212,255,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ─────────────────────────────── */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.08s ease, background 0.2s;
+    box-shadow: 0 0 16px var(--cyan);
+  }
+  #cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0,212,255,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s ease, border-color 0.2s;
+  }
+
+  /* ── NAV ───────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(10,14,26,0.6);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900; font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    background: linear-gradient(90deg, var(--cyan), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 1px; background: var(--cyan);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ──────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 3rem 4rem;
+  }
+
+  /* Background grid */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(108,63,232,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,63,232,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 20s linear infinite;
+  }
+  @keyframes gridPan {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(60px); }
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) translateX(40px) scale(1.5); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem; max-width: 1200px; width: 100%;
+  }
+
+  .hero-text { }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 600; margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 32px; height: 1px; background: var(--cyan);
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .line1 { display: block; color: var(--white); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1rem; line-height: 1.75; color: var(--muted);
+    max-width: 440px; margin-bottom: 2.5rem;
+  }
+  .hero-cta-group { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), var(--cyan));
+    color: #fff; border: none; padding: 0.85rem 2rem;
+    font-family: 'Orbitron', sans-serif; font-size: 0.78rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .btn-secondary {
+    color: var(--cyan); background: transparent;
+    border: 1px solid var(--border-cyan); padding: 0.85rem 2rem;
+    font-family: 'Orbitron', sans-serif; font-size: 0.78rem;
+    font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; display: inline-block;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(0,212,255,0.08); transform: translateY(-2px); }
+
+  /* ── KI AURA SVG (signature element) ───────────── */
+  .hero-aura {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .aura-svg { width: 100%; max-width: 440px; height: auto; }
+
+  /* ── SCROLL INDICATOR ──────────────────────────── */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: fadeFloat 2.5s ease-in-out infinite;
+  }
+  .scroll-line {
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+    animation: lineDrop 2.5s ease-in-out infinite;
+  }
+  @keyframes fadeFloat {
+    0%,100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+  }
+  @keyframes lineDrop {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 48px; }
+  }
+
+  /* ── SECTIONS ──────────────────────────────────── */
+  section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 600; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700; margin-bottom: 3.5rem; line-height: 1.15;
+  }
+  .section-title span {
+    background: linear-gradient(90deg, var(--purple), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ── REVEAL ANIMATION ──────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── ABOUT ─────────────────────────────────────── */
+  #about { padding-top: 8rem; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual { position: relative; }
+  .about-svg-wrap {
+    position: relative; border: 1px solid var(--border);
+    clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+    overflow: hidden; background: var(--navy2);
+  }
+  .about-tag {
+    position: absolute; bottom: -1px; right: -1px;
+    background: var(--purple); color: #fff;
+    font-family: 'Orbitron', sans-serif; font-size: 0.65rem;
+    font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    clip-path: polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px);
+  }
+  .stat-bar { display: flex; gap: 2rem; margin-top: 2rem; }
+  .stat { }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif; font-size: 2.2rem;
+    font-weight: 900; line-height: 1;
+    background: linear-gradient(90deg, var(--cyan), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; letter-spacing: 0.08em; }
+  .about-text p { line-height: 1.8; color: var(--muted); margin-bottom: 1.25rem; font-size: 0.97rem; }
+  .about-text p strong { color: var(--white); font-weight: 600; }
+
+  /* ── SKILLS ────────────────────────────────────── */
+  #skills { border-top: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover { border-color: rgba(0,212,255,0.4); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .skill-name {
+    font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+    font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.68rem; padding: 0.2rem 0.6rem;
+    background: rgba(108,63,232,0.15);
+    border: 1px solid rgba(108,63,232,0.3);
+    color: var(--lilac); letter-spacing: 0.06em;
+  }
+
+  /* ── POWER LEVEL BAR ─────────────────────────── */
+  .power-section { margin-top: 3rem; }
+  .power-list { display: flex; flex-direction: column; gap: 1.2rem; }
+  .power-item { }
+  .power-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
+  .power-name { font-size: 0.8rem; font-weight: 500; color: var(--white); letter-spacing: 0.05em; }
+  .power-val { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; color: var(--cyan); }
+  .power-bar {
+    height: 4px; background: rgba(255,255,255,0.08);
+    position: relative; overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 4px 100%, 0 calc(100% - 4px));
+  }
+  .power-fill {
+    height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* ── PROJECTS ──────────────────────────────────── */
+  #projects { border-top: 1px solid var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card {
+    background: var(--card-bg); backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-6px); border-color: rgba(108,63,232,0.6); }
+  .project-thumb {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden; position: relative;
+  }
+  .project-thumb svg { width: 100%; height: 100%; }
+  .project-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(10,14,26,0.95) 100%);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover .project-overlay { opacity: 1; }
+  .project-body { padding: 1.5rem; }
+  .project-category {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .project-name {
+    font-family: 'Orbitron', sans-serif; font-size: 0.95rem;
+    font-weight: 700; margin-bottom: 0.6rem; letter-spacing: 0.05em;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .project-techs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 1rem; }
+  .tech-pill {
+    font-size: 0.65rem; padding: 0.2rem 0.6rem;
+    background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25);
+    color: var(--cyan); letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ───────────────────────────────────── */
+  #contact {
+    border-top: 1px solid var(--border);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #contact .section-title { margin-bottom: 1.5rem; }
+  .contact-sub { color: var(--muted); font-size: 0.97rem; margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+  .contact-card {
+    background: var(--card-bg); backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    padding: 3rem; max-width: 560px; margin: 0 auto;
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    position: relative;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.25rem;
+    background: rgba(108,63,232,0.08); border: 1px solid var(--border);
+    color: var(--white); text-decoration: none; font-size: 0.88rem;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    font-weight: 500;
+  }
+  .contact-link:hover {
+    background: rgba(108,63,232,0.18);
+    border-color: var(--purple); transform: translateX(6px);
+  }
+  .contact-link-icon { font-size: 1.2rem; }
+  .contact-link-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 900;
+    background: linear-gradient(90deg, var(--cyan), var(--lilac));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ── DIAGONAL ACCENT LINES ─────────────────────── */
+  .accent-line {
+    position: fixed; pointer-events: none; z-index: 0;
+    width: 1px; background: linear-gradient(to bottom, transparent, rgba(108,63,232,0.15), transparent);
+  }
+  .accent-line-1 { height: 80vh; top: 10vh; left: 15%; }
+  .accent-line-2 { height: 60vh; top: 20vh; right: 15%; background: linear-gradient(to bottom, transparent, rgba(0,212,255,0.1), transparent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero-content { grid-template-columns: 1fr; text-align: center; }
+    .hero-cta-group { justify-content: center; }
+    .hero-sub { margin: 0 auto 2.5rem; }
+    .hero-aura { order: -1; max-width: 280px; margin: 0 auto; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div class="accent-line accent-line-1"></div>
+<div class="accent-line accent-line-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RAKTEEM MULLICK </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Software Engineer · Creator</div>
+      <h1 class="hero-title">
+        <span class="line1">BEYOND</span>
+        <span class="line2">LIMITS</span>
+      </h1>
+      <p class="hero-sub">Building digital experiences with shonen spirit — where clean code meets relentless ambition. Full-stack engineer by day, creative force always.</p>
+      <div class="hero-cta-group">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Let's Connect</a>
+      </div>
+    </div>
+
+    <div class="hero-aura">
+      <!-- KI AURA — The signature SVG element -->
+      <svg class="aura-svg" viewBox="0 0 440 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6C3FE8" stop-opacity="0.6"/>
+            <stop offset="60%" stop-color="#00D4FF" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#0A0E1A" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <filter id="softGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+          </filter>
+          <clipPath id="hexClip">
+            <polygon points="220,60 360,140 360,300 220,380 80,300 80,140"/>
+          </clipPath>
+          <linearGradient id="charGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C084FC"/>
+            <stop offset="100%" stop-color="#00D4FF"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Outer ambient glow -->
+        <circle cx="220" cy="220" r="190" fill="url(#coreGlow)"/>
+
+        <!-- Rotating outer ring 1 -->
+        <g style="transform-origin:220px 220px; animation: spin1 12s linear infinite;">
+          <circle cx="220" cy="220" r="180" stroke="#6C3FE8" stroke-width="0.5" stroke-opacity="0.3" fill="none"/>
+          <!-- Dashes on outer ring -->
+          <circle cx="220" cy="220" r="180" stroke="#6C3FE8" stroke-width="1.5" fill="none"
+            stroke-dasharray="8 62" stroke-dashoffset="0" stroke-opacity="0.8"/>
+          <!-- Accent dots -->
+          <circle cx="220" cy="40" r="4" fill="#6C3FE8" opacity="0.9"/>
+          <circle cx="220" cy="400" r="4" fill="#6C3FE8" opacity="0.9"/>
+          <circle cx="40" cy="220" r="4" fill="#6C3FE8" opacity="0.9"/>
+          <circle cx="400" cy="220" r="4" fill="#6C3FE8" opacity="0.9"/>
+        </g>
+
+        <!-- Rotating outer ring 2 (counter) -->
+        <g style="transform-origin:220px 220px; animation: spin2 18s linear infinite;">
+          <circle cx="220" cy="220" r="160" stroke="#00D4FF" stroke-width="0.5" stroke-opacity="0.2" fill="none"/>
+          <circle cx="220" cy="220" r="160" stroke="#00D4FF" stroke-width="1" fill="none"
+            stroke-dasharray="4 40" stroke-dashoffset="0" stroke-opacity="0.7"/>
+        </g>
+
+        <!-- Pulsing ki rings -->
+        <circle cx="220" cy="220" r="140" stroke="#C084FC" stroke-width="0.5" fill="none" stroke-opacity="0.4"
+          style="animation: pulseRing 3s ease-in-out infinite;"/>
+        <circle cx="220" cy="220" r="130" stroke="#00D4FF" stroke-width="0.5" fill="none" stroke-opacity="0.3"
+          style="animation: pulseRing 3s ease-in-out 0.5s infinite;"/>
+
+        <!-- Inner hex boundary -->
+        <polygon points="220,80 348,150 348,290 220,360 92,290 92,150"
+          stroke="#6C3FE8" stroke-width="1" fill="rgba(108,63,232,0.05)" stroke-opacity="0.5"/>
+        <polygon points="220,80 348,150 348,290 220,360 92,290 92,150"
+          stroke="#00D4FF" stroke-width="0.5" fill="none" stroke-opacity="0.3"
+          style="animation: pulseHex 4s ease-in-out infinite;"/>
+
+        <!-- Character silhouette inside hex -->
+        <g clip-path="url(#hexClip)">
+          <!-- Body silhouette (anime fighter pose) -->
+          <!-- Aura backdrop -->
+          <ellipse cx="220" cy="300" rx="80" ry="20" fill="#6C3FE8" opacity="0.2"
+            style="animation: auраPulse 2s ease-in-out infinite;"/>
+
+          <!-- Legs -->
+          <path d="M200 330 L190 380 M240 330 L250 380"
+            stroke="url(#charGrad)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+          <!-- Torso -->
+          <path d="M200 230 Q220 215 240 230 L245 330 L195 330 Z"
+            fill="url(#charGrad)" opacity="0.85"/>
+          <!-- Left arm raised (power pose) -->
+          <path d="M200 250 Q165 200 155 160"
+            stroke="url(#charGrad)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <!-- Right arm side -->
+          <path d="M240 260 Q272 280 285 275"
+            stroke="url(#charGrad)" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.85"/>
+          <!-- Head -->
+          <ellipse cx="220" cy="200" rx="24" ry="26" fill="url(#charGrad)" opacity="0.9"/>
+          <!-- Hair spikes (shonen style) -->
+          <path d="M205 185 L198 158 L210 178" fill="#C084FC" opacity="0.95"/>
+          <path d="M218 182 L215 152 L224 175" fill="#C084FC" opacity="0.95"/>
+          <path d="M232 185 L240 160 L228 180" fill="#C084FC" opacity="0.95"/>
+          <path d="M200 192 L186 168 L203 185" fill="#6C3FE8" opacity="0.85"/>
+          <path d="M238 190 L254 165 L237 184" fill="#6C3FE8" opacity="0.85"/>
+
+          <!-- Energy blast from raised hand -->
+          <circle cx="155" cy="158" r="18" fill="#00D4FF" opacity="0.9"
+            style="animation: blastPulse 1.5s ease-in-out infinite;"/>
+          <circle cx="155" cy="158" r="30" fill="none" stroke="#00D4FF" stroke-width="1.5"
+            opacity="0.6" style="animation: blastRipple 1.5s ease-in-out infinite;"/>
+          <circle cx="155" cy="158" r="45" fill="none" stroke="#00D4FF" stroke-width="1"
+            opacity="0.3" style="animation: blastRipple 1.5s ease-in-out 0.3s infinite;"/>
+
+          <!-- Ki particles around body -->
+          <circle cx="175" cy="240" r="3" fill="#00D4FF" opacity="0.7"
+            style="animation: kiFLoat 2s ease-in-out infinite;"/>
+          <circle cx="265" cy="260" r="2" fill="#C084FC" opacity="0.8"
+            style="animation: kiFLoat 2.5s ease-in-out 0.5s infinite;"/>
+          <circle cx="185" cy="290" r="2.5" fill="#6C3FE8" opacity="0.7"
+            style="animation: kiFLoat 3s ease-in-out 1s infinite;"/>
+          <circle cx="255" cy="220" r="2" fill="#00D4FF" opacity="0.6"
+            style="animation: kiFLoat 2s ease-in-out 0.8s infinite;"/>
+          <circle cx="170" cy="210" r="3" fill="#C084FC" opacity="0.7"
+            style="animation: kiFLoat 2.8s ease-in-out 0.3s infinite;"/>
+        </g>
+
+        <!-- Scan line effect -->
+        <g style="animation: scanLine 4s linear infinite; transform-origin:220px 220px;">
+          <line x1="220" y1="60" x2="220" y2="220" stroke="#00D4FF" stroke-width="1" opacity="0.6"/>
+          <line x1="220" y1="220" x2="350" y2="300" stroke="#6C3FE8" stroke-width="0.5" opacity="0.3"/>
+        </g>
+
+        <!-- Corner targeting brackets -->
+        <g stroke="#00D4FF" stroke-width="1.5" opacity="0.7">
+          <path d="M60 80 L60 100 M60 80 L80 80" fill="none"/>
+          <path d="M380 80 L360 80 M380 80 L380 100" fill="none"/>
+          <path d="M60 360 L60 340 M60 360 L80 360" fill="none"/>
+          <path d="M380 360 L360 360 M380 360 L380 340" fill="none"/>
+        </g>
+
+        <!-- Data readout text -->
+        <text x="70" y="200" fill="#00D4FF" opacity="0.45" font-family="monospace" font-size="9">PWR: ∞</text>
+        <text x="340" y="200" fill="#C084FC" opacity="0.45" font-family="monospace" font-size="9" text-anchor="end">LVL: MAX</text>
+        <text x="220" y="420" fill="#6C3FE8" opacity="0.45" font-family="monospace" font-size="8" text-anchor="middle">KI RESONANCE ACTIVE</text>
+
+        <style>
+          @keyframes spin1 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+          @keyframes spin2 { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+          @keyframes pulseRing {
+            0%,100% { opacity: 0.4; r: 140; }
+            50% { opacity: 0.9; r: 145; }
+          }
+          @keyframes pulseHex {
+            0%,100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+          }
+          @keyframes blastPulse {
+            0%,100% { r: 18; opacity: 0.9; }
+            50% { r: 22; opacity: 1; }
+          }
+          @keyframes blastRipple {
+            0% { r: 30; opacity: 0.6; }
+            100% { r: 60; opacity: 0; }
+          }
+          @keyframes kiFLoat {
+            0%,100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.3); }
+          }
+          @keyframes scanLine {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          @keyframes auраPulse {
+            0%,100% { rx: 80; opacity: 0.2; }
+            50% { rx: 95; opacity: 0.35; }
+          }
+        </style>
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-svg-wrap">
+        <!-- Animated code/dev SVG illustration -->
+        <svg viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1A1F3A"/>
+              <stop offset="100%" stop-color="#0A0E1A"/>
+            </linearGradient>
+          </defs>
+          <!-- Monitor frame -->
+          <rect x="40" y="30" width="400" height="240" rx="8" fill="url(#screenGrad)" stroke="#6C3FE8" stroke-width="1.5"/>
+          <!-- Screen bezel -->
+          <rect x="52" y="42" width="376" height="216" rx="4" fill="#0A0E1A"/>
+          <!-- Stand -->
+          <rect x="200" y="270" width="80" height="14" rx="2" fill="#1A1F3A" stroke="#6C3FE8" stroke-width="0.5"/>
+          <rect x="170" y="284" width="140" height="8" rx="4" fill="#1A1F3A" stroke="#6C3FE8" stroke-width="0.5"/>
+
+          <!-- Code lines -->
+          <g font-family="monospace" font-size="11">
+            <!-- Line 1 -->
+            <text x="68" y="68" fill="#6C3FE8" style="animation: codeLine 6s ease-in-out infinite;">const</text>
+            <text x="106" y="68" fill="#00D4FF"> hero </text>
+            <text x="140" y="68" fill="#C084FC">= async () </text>
+            <text x="220" y="68" fill="#00D4FF">=> &#123;</text>
+            <!-- Line 2 -->
+            <text x="80" y="86" fill="#6C3FE8" style="animation: codeLine 6s ease-in-out 0.3s infinite;">await</text>
+            <text x="116" y="86" fill="#ffffff80"> master</text>
+            <text x="170" y="86" fill="#C084FC">(</text>
+            <text x="176" y="86" fill="#F59E0B">'all skills'</text>
+            <text x="240" y="86" fill="#C084FC">);</text>
+            <!-- Line 3 -->
+            <text x="80" y="104" fill="#6C3FE8" style="animation: codeLine 6s ease-in-out 0.6s infinite;">const</text>
+            <text x="118" y="104" fill="#00D4FF"> power </text>
+            <text x="157" y="104" fill="#ffffff80">= </text>
+            <text x="167" y="104" fill="#F59E0B">∞</text>
+            <text x="178" y="104" fill="#ffffff50">;</text>
+            <!-- Line 4 -->
+            <text x="80" y="122" fill="#6C3FE8">return</text>
+            <text x="118" y="122" fill="#00D4FF"> build</text>
+            <text x="152" y="122" fill="#C084FC">(</text>
+            <text x="158" y="122" fill="#F59E0B">'future'</text>
+            <text x="214" y="122" fill="#C084FC">);</text>
+            <!-- Line 5 -->
+            <text x="68" y="140" fill="#00D4FF">&#125;</text>
+            <!-- Line 6 spacing -->
+            <text x="68" y="162" fill="#6C3FE8">// ── STACK ──────────────</text>
+            <text x="68" y="180" fill="#C084FC">React</text>
+            <text x="106" y="180" fill="#ffffff40"> · </text>
+            <text x="116" y="180" fill="#00D4FF">Node.js</text>
+            <text x="164" y="180" fill="#ffffff40"> · </text>
+            <text x="174" y="180" fill="#C084FC">Java</text>
+            <text x="206" y="180" fill="#ffffff40"> · </text>
+            <text x="216" y="180" fill="#00D4FF">AEM</text>
+            <text x="68" y="198" fill="#6C3FE8">Gemini API</text>
+            <text x="140" y="198" fill="#ffffff40"> · </text>
+            <text x="150" y="198" fill="#C084FC">FastAPI</text>
+            <text x="204" y="198" fill="#ffffff40"> · </text>
+            <text x="214" y="198" fill="#00D4FF">LangChain</text>
+
+            <!-- Cursor blink -->
+            <rect x="68" y="215" width="9" height="14" fill="#00D4FF"
+              style="animation: blink 1.2s step-end infinite;"/>
+          </g>
+
+          <!-- Scanline overlay -->
+          <rect x="52" y="42" width="376" height="216" rx="4" fill="url(#screenGrad)" opacity="0.08"
+            style="animation: scanlines 8s linear infinite;"/>
+        </svg>
+        <div class="about-tag">Est. 2023 · TCS Noida</div>
+      </div>
+      <div class="stat-bar reveal reveal-delay-2">
+        <div class="stat">
+          <div class="stat-num">1.5+</div>
+          <div class="stat-label">Years exp</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">8+</div>
+          <div class="stat-label">Tech stack</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Drive</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <div class="section-eyebrow reveal">Origin Story</div>
+      <h2 class="section-title reveal reveal-delay-1">From <span>Kolkata</span> to the frontier</h2>
+      <p class="reveal reveal-delay-2">
+        Like any shonen protagonist, the journey started with nothing but <strong>raw determination</strong>. A 23-year-old from Kolkata, now building at TCS in Noida — crafting full-stack systems that bridge business logic and user delight.
+      </p>
+      <p class="reveal reveal-delay-3">
+        By day, I build <strong>AEM components, Contentful integrations, and Node.js APIs</strong>. By night, I'm deep in agentic AI — shipping research agents with Anthropic's API, LangChain chatbots with Gemini Flash, and FastAPI backends that power real intelligence.
+      </p>
+      <p class="reveal reveal-delay-4">
+        The arc isn't finished. <strong>FAANG prep, system design, and DSA mastery</strong> — every day is a training arc, and the final boss is already in my sights.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow reveal">Power System</div>
+  <h2 class="section-title reveal reveal-delay-1">Technical <span>Arsenal</span></h2>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">⚡</span>
+      <div class="skill-name">Frontend Mastery</div>
+      <div class="skill-tags">
+        <span class="tag">React</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">AEM</span>
+        <span class="tag">Contentful</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <span class="skill-icon">🌐</span>
+      <div class="skill-name">Backend & APIs</div>
+      <div class="skill-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">Java</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <span class="skill-icon">🤖</span>
+      <div class="skill-name">AI & Agentic</div>
+      <div class="skill-tags">
+        <span class="tag">Anthropic API</span>
+        <span class="tag">Gemini Flash</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">RAG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Power level bars -->
+  <div class="power-section reveal reveal-delay-3">
+    <div class="power-list" id="powerList">
+      <div class="power-item">
+        <div class="power-header"><span class="power-name">React / Frontend</span><span class="power-val">87%</span></div>
+        <div class="power-bar"><div class="power-fill" data-width="87"></div></div>
+      </div>
+      <div class="power-item">
+        <div class="power-header"><span class="power-name">Node.js / Backend</span><span class="power-val">80%</span></div>
+        <div class="power-bar"><div class="power-fill" data-width="80"></div></div>
+      </div>
+      <div class="power-item">
+        <div class="power-header"><span class="power-name">Java & DSA</span><span class="power-val">72%</span></div>
+        <div class="power-bar"><div class="power-fill" data-width="72"></div></div>
+      </div>
+      <div class="power-item">
+        <div class="power-header"><span class="power-name">AI / Agentic APIs</span><span class="power-val">78%</span></div>
+        <div class="power-bar"><div class="power-fill" data-width="78"></div></div>
+      </div>
+      <div class="power-item">
+        <div class="power-header"><span class="power-name">System Design</span><span class="power-val">65%</span></div>
+        <div class="power-bar"><div class="power-fill" data-width="65"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow reveal">Battle Record</div>
+  <h2 class="section-title reveal reveal-delay-1">Featured <span>Works</span></h2>
+
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" fill="#0D1120"/>
+          <circle cx="240" cy="135" r="100" fill="none" stroke="#6C3FE8" stroke-width="0.5" opacity="0.4"
+            style="animation: spin1 15s linear infinite; transform-origin:240px 135px;"/>
+          <circle cx="240" cy="135" r="70" fill="none" stroke="#00D4FF" stroke-width="1" stroke-dasharray="6 24"
+            style="animation: spin2 10s linear infinite; transform-origin:240px 135px;"/>
+          <circle cx="240" cy="135" r="40" fill="rgba(108,63,232,0.2)" stroke="#6C3FE8" stroke-width="1.5"/>
+          <text x="240" y="142" text-anchor="middle" fill="#00D4FF" font-family="monospace" font-size="14" font-weight="bold">AGENT</text>
+          <!-- Network nodes -->
+          <circle cx="140" cy="80" r="8" fill="#C084FC" opacity="0.8"/>
+          <circle cx="340" cy="80" r="8" fill="#C084FC" opacity="0.8"/>
+          <circle cx="140" cy="190" r="8" fill="#00D4FF" opacity="0.8"/>
+          <circle cx="340" cy="190" r="8" fill="#00D4FF" opacity="0.8"/>
+          <line x1="140" y1="80" x2="240" y2="135" stroke="#6C3FE8" stroke-width="0.8" opacity="0.5"/>
+          <line x1="340" y1="80" x2="240" y2="135" stroke="#6C3FE8" stroke-width="0.8" opacity="0.5"/>
+          <line x1="140" y1="190" x2="240" y2="135" stroke="#00D4FF" stroke-width="0.8" opacity="0.5"/>
+          <line x1="340" y1="190" x2="240" y2="135" stroke="#00D4FF" stroke-width="0.8" opacity="0.5"/>
+          <style>@keyframes spin1{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes spin2{from{transform:rotate(0)}to{transform:rotate(-360deg)}}</style>
+        </svg>
+        <div class="project-overlay">
+          <span><a style="font-family:'Orbitron',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#00D4FF;" href="https://github.com/ByteBender2099/500-AI-Agents-Projects" target="_blank">View Project →</a></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">AI / Agentic</div>
+        <div class="project-name">Research Agent</div>
+        <p class="project-desc">Agentic research tool built in React using Anthropic's web search API — multi-step queries, streaming responses, intelligent synthesis.</p>
+        <div class="project-techs">
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">Anthropic SDK</span>
+          <span class="tech-pill">Web Search</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-thumb">
+        <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" fill="#0D1120"/>
+          <!-- Crop field visualization -->
+          <rect x="40" y="180" width="400" height="60" rx="4" fill="#1a2e1a" opacity="0.8"/>
+          <g fill="#2d5a2d" opacity="0.9">
+            <rect x="60" y="160" width="12" height="60" rx="3"/>
+            <rect x="90" y="150" width="12" height="70" rx="3"/>
+            <rect x="120" y="155" width="12" height="65" rx="3"/>
+            <rect x="150" y="145" width="12" height="75" rx="3"/>
+            <rect x="180" y="158" width="12" height="62" rx="3"/>
+            <rect x="210" y="150" width="12" height="70" rx="3"/>
+            <rect x="240" y="142" width="12" height="78" rx="3"/>
+            <rect x="270" y="155" width="12" height="65" rx="3"/>
+            <rect x="300" y="148" width="12" height="72" rx="3"/>
+            <rect x="330" y="162" width="12" height="58" rx="3"/>
+            <rect x="360" y="152" width="12" height="68" rx="3"/>
+            <rect x="390" y="145" width="12" height="75" rx="3"/>
+          </g>
+          <!-- ML overlay -->
+          <rect x="40" y="40" width="200" height="90" rx="6" fill="rgba(108,63,232,0.15)" stroke="#6C3FE8" stroke-width="1"/>
+          <text x="55" y="65" fill="#C084FC" font-family="monospace" font-size="10">Model: RandomForest</text>
+          <text x="55" y="82" fill="#00D4FF" font-family="monospace" font-size="10">Accuracy: 94.2%</text>
+          <text x="55" y="99" fill="#ffffff80" font-family="monospace" font-size="10">Crop: Wheat ✓</text>
+          <text x="55" y="116" fill="#ffffff50" font-family="monospace" font-size="10">Season: Rabi</text>
+          <!-- Prediction arrow -->
+          <line x1="240" y1="85" x2="310" y2="85" stroke="#00D4FF" stroke-width="1.5" marker-end="url(#arrPrj)"/>
+          <rect x="310" y="65" width="130" height="50" rx="6" fill="rgba(0,212,255,0.1)" stroke="#00D4FF" stroke-width="1"/>
+          <text x="375" y="90" text-anchor="middle" fill="#00D4FF" font-family="monospace" font-size="12" font-weight="bold">WHEAT 🌾</text>
+          <text x="375" y="107" text-anchor="middle" fill="#ffffff60" font-family="monospace" font-size="9">High yield predicted</text>
+          <defs><marker id="arrPrj" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#00D4FF" stroke-width="1.5" stroke-linecap="round"/></marker></defs>
+        </svg>
+        <div class="project-overlay">
+          <span><a style="font-family:'Orbitron',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#00D4FF;" target="_blank" href="https://github.com/ByteBender2099/Crop_Prediction_System">View Project →</a></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">Machine Learning</div>
+        <div class="project-name">Crop Prediction ML</div>
+        <p class="project-desc">ML application predicting optimal crop yield using soil and climate features — 94%+ accuracy with Random Forest classification.</p>
+        <div class="project-techs">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Scikit-learn</span>
+          <span class="tech-pill">Random Forest</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-thumb">
+        <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" fill="#0D1120"/>
+          <!-- Chat interface mockup -->
+          <rect x="40" y="30" width="400" height="210" rx="8" fill="#141830" stroke="#6C3FE8" stroke-width="0.5"/>
+          <!-- Chat header -->
+          <rect x="40" y="30" width="400" height="44" rx="8" fill="#1A1F3A"/>
+          <circle cx="72" cy="52" r="12" fill="#6C3FE8" opacity="0.8"/>
+          <text x="92" y="56" fill="#ffffff" font-family="monospace" font-size="10" font-weight="bold">Gemini Chat API</text>
+          <circle cx="412" cy="52" r="5" fill="#00D4FF"/>
+          <!-- Messages -->
+          <rect x="60" y="90" width="220" height="32" rx="6" fill="rgba(108,63,232,0.2)" stroke="#6C3FE8" stroke-width="0.5"/>
+          <text x="75" y="111" fill="#C084FC" font-family="monospace" font-size="9">Explain quantum computing</text>
+          <rect x="200" y="138" width="220" height="46" rx="6" fill="rgba(0,212,255,0.1)" stroke="#00D4FF" stroke-width="0.5"/>
+          <text x="215" y="157" fill="#00D4FF" font-family="monospace" font-size="8">Quantum computing uses qubits</text>
+          <text x="215" y="171" fill="#00D4FF" font-family="monospace" font-size="8">that can be 0 and 1 at once...</text>
+          <rect x="60" y="200" width="160" height="28" rx="6" fill="rgba(108,63,232,0.2)" stroke="#6C3FE8" stroke-width="0.5"/>
+          <text x="75" y="219" fill="#C084FC" font-family="monospace" font-size="9">Tell me more!</text>
+          <!-- Typing dots -->
+          <circle cx="210" cy="240" r="4" fill="#00D4FF" opacity="0.8" style="animation:blink 1s 0s ease-in-out infinite;"/>
+          <circle cx="224" cy="240" r="4" fill="#00D4FF" opacity="0.8" style="animation:blink 1s 0.2s ease-in-out infinite;"/>
+          <circle cx="238" cy="240" r="4" fill="#00D4FF" opacity="0.8" style="animation:blink 1s 0.4s ease-in-out infinite;"/>
+          <style>@keyframes blink{0%,100%{opacity:0.3}50%{opacity:1}}</style>
+        </svg>
+        <div class="project-overlay">
+          <span><a  style="font-family:'Orbitron',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#00D4FF;" href="https://github.com/ByteBender2099/Twitter_bot" target="_blank">View Project →</a></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">Full-Stack / AI</div>
+        <div class="project-name">LangChain Chatbot</div>
+        <p class="project-desc">Full-stack conversational AI with FastAPI backend, React frontend, and Gemini Flash — streaming, context-aware, production-ready.</p>
+        <div class="project-techs">
+          <span class="tech-pill">FastAPI</span>
+          <span class="tech-pill">LangChain</span>
+          <span class="tech-pill">Gemini</span>
+          <span class="tech-pill">React</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card reveal reveal-delay-3">
+      <div class="project-thumb">
+        <svg viewBox="0 0 480 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="270" fill="#0D1120"/>
+          <!-- AEM CMS visualization -->
+          <rect x="40" y="30" width="180" height="210" rx="6" fill="#141830" stroke="#6C3FE8" stroke-width="0.5"/>
+          <text x="130" y="58" text-anchor="middle" fill="#C084FC" font-family="monospace" font-size="9" font-weight="bold">COMPONENT TREE</text>
+          <line x1="80" y1="68" x2="80" y2="220" stroke="#6C3FE8" stroke-width="0.5" opacity="0.4"/>
+          <g font-family="monospace" font-size="9">
+            <circle cx="80" cy="80" r="4" fill="#6C3FE8"/>
+            <text x="92" y="83" fill="#ffffff80">Page</text>
+            <circle cx="80" cy="104" r="3" fill="#C084FC"/>
+            <text x="92" y="107" fill="#C084FC">  Header</text>
+            <circle cx="80" cy="124" r="3" fill="#C084FC"/>
+            <text x="92" y="127" fill="#C084FC">  Hero</text>
+            <circle cx="80" cy="144" r="3" fill="#00D4FF"/>
+            <text x="92" y="147" fill="#00D4FF">    Banner</text>
+            <circle cx="80" cy="164" r="3" fill="#C084FC"/>
+            <text x="92" y="167" fill="#C084FC">  Content</text>
+            <circle cx="80" cy="184" r="3" fill="#00D4FF"/>
+            <text x="92" y="187" fill="#00D4FF">    RichText</text>
+            <circle cx="80" cy="204" r="3" fill="#00D4FF"/>
+            <text x="92" y="207" fill="#00D4FF">    Cards</text>
+          </g>
+          <!-- Preview panel -->
+          <rect x="240" y="30" width="200" height="210" rx="6" fill="#141830" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="250" y="40" width="180" height="40" rx="4" fill="rgba(108,63,232,0.2)"/>
+          <text x="340" y="65" text-anchor="middle" fill="#C084FC" font-family="monospace" font-size="9">HEADER ████████</text>
+          <rect x="250" y="90" width="180" height="60" rx="4" fill="rgba(0,212,255,0.08)"/>
+          <text x="340" y="115" text-anchor="middle" fill="#ffffff30" font-family="monospace" font-size="8">HERO IMAGE</text>
+          <rect x="250" y="162" width="80" height="30" rx="3" fill="rgba(108,63,232,0.15)"/>
+          <rect x="342" y="162" width="80" height="30" rx="3" fill="rgba(108,63,232,0.15)"/>
+          <text x="290" y="181" text-anchor="middle" fill="#6C3FE8" font-family="monospace" font-size="7">CARD</text>
+          <text x="382" y="181" text-anchor="middle" fill="#6C3FE8" font-family="monospace" font-size="7">CARD</text>
+          <text x="340" y="228" text-anchor="middle" fill="#00D4FF" font-family="monospace" font-size="8">AEM · Contentful</text>
+        </svg>
+        <div class="project-overlay">
+          <span><a style="font-family:'Orbitron',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:#00D4FF;" href="https://github.com/ByteBender2099/Password_Generator" target="_blank">View Project →</a></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">CMS / Enterprise</div>
+        <div class="project-name">AEM Component System</div>
+        <p class="project-desc">Enterprise-grade AEM component library with Contentful integration — headless CMS architecture serving high-traffic production pages.</p>
+        <div class="project-techs">
+          <span class="tech-pill">AEM</span>
+          <span class="tech-pill">Contentful</span>
+          <span class="tech-pill">Java</span>
+          <span class="tech-pill">React</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow reveal">Final Arc</div>
+  <h2 class="section-title reveal reveal-delay-1">Start a <span>Quest</span></h2>
+  <p class="contact-sub reveal reveal-delay-2">Building something legendary? Let's join forces. Whether it's a collab, opportunity, or just vibes — the door is open.</p>
+
+  <div class="contact-card reveal reveal-delay-3">
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:rakteemmulick01@gmail.com">
+        <span class="contact-link-icon">✉️</span>
+        <div>
+          <div class="contact-link-label">Email</div>
+        </div>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/rakteem-mullick/">
+        <span class="contact-link-icon">💼</span>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+        </div>
+      </a>
+      <a class="contact-link" href="https://github.com/ByteBender2099">
+        <span class="contact-link-icon">🐙</span>
+        <div>
+          <div class="contact-link-label">GitHub</div>
+        </div>
+      </a>
+    </div>
+    <a href="mailto:rakteem@example.com" class="btn-primary" style="display:block;text-align:center;">
+      Send a Message
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RAKTEEM MULLICK</div>
+  <div>© 2025 · Built with shonen spirit · Noida, India</div>
+  <div style="color:var(--purple)">Power Level: ∞</div>
+</footer>
+
+<style>
+  @keyframes codeLine {
+    0%,100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+  @keyframes blink {
+    0%,100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  @keyframes scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+</style>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      ring.style.borderColor = 'rgba(108,63,232,0.7)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(0,212,255,0.5)';
+    });
+  });
+
+  // Floating particles
+  const particleContainer = document.getElementById('particles');
+  const colors = ['#6C3FE8','#00D4FF','#C084FC'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random()*100}%;
+      width: ${1+Math.random()*3}px;
+      height: ${1+Math.random()*3}px;
+      background: ${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration: ${5+Math.random()*12}s;
+      animation-delay: ${Math.random()*10}s;
+      opacity: ${0.3+Math.random()*0.6};
+    `;
+    particleContainer.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Power bars animate on scroll
+  const powerBars = document.querySelectorAll('.power-fill');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width + '%';
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  powerBars.forEach(b => barObserver.observe(b));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,14,26,0.95)';
+    } else {
+      nav.style.background = 'rgba(10,14,26,0.6)';
+    }
+  });
+
+  // Hero text entrance animation
+  const heroText = document.querySelector('.hero-text');
+  if (heroText) {
+    heroText.style.opacity = '0';
+    heroText.style.transform = 'translateX(-40px)';
+    heroText.style.transition = 'opacity 1s ease 0.3s, transform 1s ease 0.3s';
+    requestAnimationFrame(() => {
+      heroText.style.opacity = '1';
+      heroText.style.transform = 'translateX(0)';
+    });
+  }
+  const heroAura = document.querySelector('.hero-aura');
+  if (heroAura) {
+    heroAura.style.opacity = '0';
+    heroAura.style.transform = 'translateX(40px) scale(0.92)';
+    heroAura.style.transition = 'opacity 1.2s ease 0.5s, transform 1.2s ease 0.5s';
+    requestAnimationFrame(() => {
+      heroAura.style.opacity = '1';
+      heroAura.style.transform = 'translateX(0) scale(1)';
+    });
+  }
+</script>
+</body>
+</html>
